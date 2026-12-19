@@ -1,0 +1,100 @@
+{
+    "name": "ernestdefoe/redline",
+    "description": "Edit an image in the composer: crop, arrows, numbered steps, cover and blur, labels. Works with Markdown, Rich Text and Scribe.",
+    "keywords": [
+        "flarum",
+        "flarum-extension",
+        "image",
+        "editor",
+        "annotate",
+        "screenshot",
+        "redact"
+    ],
+    "type": "flarum-extension",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ernest Defoe",
+            "email": "ernestdefoe@gmail.com"
+        }
+    ],
+    "homepage": "https://ernestdefoe.online",
+    "funding": [
+        {
+            "type": "other",
+            "url": "https://buymeacoffee.com/ernestdefoe"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.0",
+        "fof/upload": "^2.1"
+    },
+    "require-dev": {
+        "ernestdefoe/flarum-dev-kit": "^1.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/testing": "^2.0",
+        "fof/rich-text": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://git.ernestdefoe.online/api/packages/ernestdefoe/composer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "ErnestDefoe\\Redline\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ErnestDefoe\\Redline\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Redline",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-pen-ruler",
+                "backgroundColor": "#c2410c",
+                "color": "#ffffff"
+            },
+            "optional-dependencies": [
+                "fof/rich-text",
+                "ernestdefoe/scribe"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": false
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": "phpstan analyse"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs the unit tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "suggest": {
+        "fof/rich-text": "Edit images in the Rich Text editor.",
+        "ernestdefoe/scribe": "Edit images in Scribe."
+    }
+}
